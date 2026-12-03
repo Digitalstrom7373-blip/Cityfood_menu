@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City Food Mukerian – Digital QR Menu</title>
+<style>
+:root{--bg:#1c1c1c;--card:#242424;--line:#363636;--tx:#f5f5f5;--mu:#a3a3a3;--dim:#737373;--red:#f58220;--red2:#ff9a3c;--gold:#ffd29a;--ease:cubic-bezier(.22,1,.36,1);--top:env(safe-area-inset-top,0px);box-sizing:border-box;padding-top:var(--top);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.sg{font-family:"Space Grotesk","Inter",system-ui,sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:60}
+header{position:sticky;top:0;z-index:50;background:rgba(28,28,28,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:var(--top);transition:box-shadow .4s var(--ease)}
+header.s{box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.hd{max-width:1180px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px}
+.lg{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}.o{color:var(--red)}.w{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#fff}
+.logo b{font-size:17px;display:block;line-height:1}.logo small{font-size:8px;letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+.search{flex:1;max-width:420px;margin:auto;position:relative}
+.search input{width:100%;background:#181818;border:1px solid var(--line);color:var(--tx);border-radius:6px;padding:9px 12px 9px 34px;font:inherit;font-size:12px;transition:border-color .3s,box-shadow .3s}
+.search input:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(245,130,32,.18)}
+.search span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:12px}
+.tabs{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:7px 14px;font-size:11px;font-weight:600;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.btn:hover{transform:translateY(-1px);border-color:#444}.btn:active{transform:scale(.96)}
+.btn.r{background:var(--red);border-color:var(--red);color:#141414}.btn.r:hover{background:var(--red2)}
+.btn.o{border-color:var(--red);color:var(--red2)}
+.nav{border-top:1px solid var(--line);background:rgba(24,24,24,.7)}
+.nv{max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:8px 20px;scrollbar-width:none;scroll-snap-type:x proximity}
+.nv::-webkit-scrollbar,.ch::-webkit-scrollbar{display:none}
+.nv a,.nv span.pv{flex:none;scroll-snap-align:start;font-size:10px;font-weight:600;padding:5px 11px;border-radius:5px;border:1px solid var(--line);background:#262626;color:#d4d4d4;transition:all .3s var(--ease);white-space:nowrap}
+.nv span.pv{border-color:#4a3a2a;color:#fff;font-weight:700}
+.nv a:hover{border-color:#555;transform:translateY(-1px)}
+.nv a.on{background:var(--red);border-color:var(--red);color:#141414}
+main{max-width:1180px;margin:auto;padding:24px 20px 40px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;border:1px solid #5a3a1c;border-radius:14px;padding:28px;background:radial-gradient(circle at 15% 0,rgba(245,130,32,.28),transparent 60%),linear-gradient(135deg,#2a1c10,#1c1c1c);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.05) 50%,transparent 60%);transform:translateX(-120%);animation:sh 1.6s .5s var(--ease) 1 forwards}
+@keyframes sh{to{transform:translateX(120%)}}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:5px;border:1px solid #5a3a1c;background:rgba(0,0,0,.35);color:#ff9a3c}
+.pill.g{color:var(--gold);border-color:#5a4a2a}.pill.w{color:#ddd;border-color:#333}
+.hero h1{font-size:40px;margin:0 0 8px;letter-spacing:-.02em;line-height:1.1}.hero h1 .m{color:var(--mu);font-weight:400;font-size:.6em}
+.hero p{color:#d4d4d4;max-width:520px;margin:0 0 16px}
+.mini{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;color:var(--mu)}
+.mini i{color:var(--red2);font-style:normal;margin-right:4px}
+.spot{border:1px solid #6a4220;background:rgba(0,0,0,.45);border-radius:10px;padding:18px;transition:transform .5s var(--ease),border-color .3s;transform-style:preserve-3d;will-change:transform}
+.spot:hover{border-color:var(--red)}
+.spot .t{font-size:9px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;font-weight:700}
+.spot h3{margin:6px 0 4px;font-size:19px}.spot .pr{float:right;color:#141414;background:var(--red);padding:3px 10px;border-radius:4px;font-weight:700;font-size:15px}
+.spot small{display:block;color:var(--mu);font-size:11px;margin-bottom:12px}
+.spot .f{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--gold)}.spot .f b:last-child{color:#ff9a3c}
+.ch{display:flex;gap:8px;overflow-x:auto;align-items:center;margin:22px 0 28px;scrollbar-width:none}
+.ch button{flex:none;border:1px solid var(--line);background:#262626;border-radius:999px;padding:5px 13px;font-size:10px;font-weight:600;color:#d4d4d4;transition:all .3s var(--ease)}
+.ch button:hover{border-color:#555;transform:translateY(-1px)}
+.ch button.on{background:var(--red);border-color:var(--red);color:#141414}
+.ch .vg{margin-left:auto;font-size:10px;color:var(--mu);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ch .vg::before{content:"";width:8px;height:8px;border:1px solid #22c55e;border-radius:2px}
+section.cat{margin-bottom:44px}
+.sh{display:flex;align-items:center;gap:10px}
+.sh h2{margin:0;font-size:22px;letter-spacing:-.01em}.sh .ic{color:var(--red2);font-size:20px}
+.sh .bd{margin-left:auto;font-size:9px;color:var(--red2);border:1px solid #6a4220;background:rgba(245,130,32,.08);padding:3px 10px;border-radius:5px;font-weight:600}
+.sub{color:var(--mu);font-size:12px;margin:2px 0 16px;padding-left:30px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(var(--c),1fr)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease),background .3s;--mx:50%;--my:50%}
+.it::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx) var(--my),rgba(245,130,32,.13),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.it:hover{transform:translateY(-4px);border-color:#6a4220;box-shadow:0 16px 32px rgba(0,0,0,.5);background:#2b2b2b}
+.it:hover::before{opacity:1}.it:active{transform:scale(.985)}
+.it.hl{background:linear-gradient(135deg,#2b1d12,#141414);border-color:#6a4220}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:15px}
+.tag{font-size:9px;font-weight:700;letter-spacing:.06em;color:#ff9a3c;display:flex;align-items:center;gap:6px}
+.tag.y{color:var(--gold)}.tag.m{color:var(--mu);font-weight:600}.tag.p{color:#ffb066}
+.tag::before{content:"";width:9px;height:9px;border:1px solid #22c55e;border-radius:2px;background:radial-gradient(#22c55e 35%,transparent 40%)}
+.pr2{font-weight:700;font-size:17px}.it.hl .pr2,.pr2.rd{color:#fff}
+.nm{margin:6px 0 4px;font-size:15px;font-weight:700;line-height:1.25}
+.ds{color:var(--mu);font-size:11px;line-height:1.5;margin:0 0 14px;flex:1}
+.ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #383838;padding-top:10px;font-size:9px;color:var(--dim);gap:8px}
+.ft b{font-weight:600;color:#c4c4c4;background:#2e2e2e;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.ft b.rd{color:#ff9a3c;background:rgba(245,130,32,.1)}
+.sz{display:flex;gap:6px;font-size:10px;font-weight:700}.sz b{background:#2e2e2e;padding:2px 7px;border-radius:4px;color:#e5e5e5}
+.sz b.rd,.sz b:first-child{color:#ff9a3c}
+.rv{opacity:0;transform:translateY(22px);filter:blur(4px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.it.rv.in{transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease),background .3s,opacity .8s var(--ease),filter .8s var(--ease);transition-delay:0s,0s,0s,0s,var(--d,0s),var(--d,0s)}
+.hide{display:none!important}
+#empty{display:none;text-align:center;color:var(--mu);padding:60px 0}
+footer{border-top:1px solid var(--line);background:#171717;padding:36px 20px 20px}
+.fg{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:28px}
+.fg h4{margin:0 0 12px;font-size:14px}.fg p,.fg li{color:var(--mu);font-size:11px;margin:0 0 6px;list-style:none}.fg ul{padding:0;margin:0}
+.fg .al{color:var(--gold);font-weight:700;font-size:10px;margin-top:12px}
+.fg .ok{color:#ff9a3c;font-size:10px;font-weight:600;margin-top:10px}
+.fg .bx{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#262626;padding:8px 12px;border-radius:6px;font-size:11px;margin-bottom:8px;transition:all .3s}
+.fg .bx:hover{border-color:var(--red);transform:translateX(3px)}
+.tb{border:1px solid #6a4220;background:rgba(245,130,32,.06);border-radius:8px;padding:14px}
+.tb p{color:#fff;font-weight:600;font-size:11px}
+.tb button{width:100%;background:var(--red);border:0;border-radius:6px;padding:9px;font-size:11px;font-weight:700;transition:all .25s var(--ease)}
+.tb button:hover{background:var(--red2);transform:translateY(-1px)}.tb button:active{transform:scale(.97)}
+.mp{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#181818;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}.mp:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 14px 28px rgba(0,0,0,.5)}.mp svg{display:block;width:100%;height:auto}.mpi{display:block;padding:10px 12px 12px;border-top:1px solid var(--line)}.mpi b{display:block;font-size:11px;font-weight:600;line-height:1.4}.mpi small{display:block;font-size:9px;color:var(--dim);margin:4px 0 8px}.mpi em{font-style:normal;font-size:10px;font-weight:700;color:var(--red2)}.pu{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite;opacity:0}.p2{animation-delay:1.2s}@keyframes pl{0%{transform:scale(.4);opacity:.5}100%{transform:scale(3.2);opacity:0}}.cp{max-width:1180px;margin:26px auto 0;padding-top:16px;border-top:1px solid #2a2a2a;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--dim)}
+.cp span a{margin-left:18px;transition:color .25s}.cp a:hover{color:#fff}
+#up{color:#141414;font-weight:700;position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid #6a4220;background:var(--red);display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:all .4s var(--ease);z-index:55;box-shadow:0 8px 22px rgba(245,130,32,.4)}
+#up.on{opacity:1;transform:none;pointer-events:auto}
+#up:hover{transform:translateY(-3px)}
+
+.cnt{display:none;min-width:16px;height:16px;padding:0 4px;margin-left:6px;border-radius:8px;background:var(--red);color:#fff;font-size:9px;line-height:16px;text-align:center;vertical-align:1px}.cnt.on{display:inline-block}.cnt.bp{animation:bp .5s var(--ease)}@keyframes bp{0%{transform:scale(.4)}60%{transform:scale(1.45)}100%{transform:scale(1)}}
+#sc{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease);z-index:64}#sc.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#1f1f1f;border-left:1px solid var(--line);z-index:65;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(104%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;outline:0}#dr.on{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dh h3{margin:0;font-size:20px}.dh button{border:1px solid var(--line);background:#262626;border-radius:6px;width:32px;height:32px;transition:all .25s}.dh button:hover{border-color:var(--red)}
+#te{text-align:center;color:var(--mu);padding:50px 0;flex:1}#te p{margin:0 0 4px;color:#fff;font-weight:600}
+#tl{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}#tl li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #383838}#tl li>div:first-child{flex:1;min-width:0}#tl b{font-size:13px;display:block}#tl small{font-size:10px;color:var(--dim)}
+.qt{display:flex;align-items:center;gap:8px;font-size:12px}.qt button{width:24px;height:24px;border-radius:5px;border:1px solid var(--line);background:#2a2a2a;transition:all .2s}.qt button:hover{background:var(--red);border-color:var(--red)}.lp{min-width:52px;text-align:right;font-weight:700;font-size:13px}
+#tf{display:none;border-top:1px solid var(--line);padding-top:14px}.tr{display:flex;justify-content:space-between;font-size:17px;font-weight:700}#tf p{color:var(--mu);font-size:11px;margin:6px 0 12px}#tf .btn{width:100%}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#2a2a2a;border:1px solid var(--red);padding:10px 18px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:all .45s var(--ease);z-index:70}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr}.search{display:none}.hd{justify-content:space-between}.hero h1{font-size:32px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.fg{grid-template-columns:1fr}main{padding:16px 14px 30px}.hd{padding:10px 14px}.nv{padding:8px 14px}.sub{padding-left:0}.hero{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+</head>
+<body>
+<div id="bar"></div>
+<header id="hd">
+  <div class="hd">
+    <a class="logo" href="#top"><img class="lg" alt="City Food logo" src="data:image/jpeg;base64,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"><div><b class="sg"><span class="o">City</span> <span class="w">food</span></b><small class="mono">Mukerian · Digital QR Menu</small></div></a>
+    <div class="search"><span>🔍</span><input id="q" type="search" placeholder="Search momos, burgers, coffee, rice, wraps..." aria-label="Search menu"></div>
+    <div class="tabs"><button class="btn r" data-go="top">Menu</button><button class="btn" data-go="foot">About</button></div>
+  </div>
+  <div class="nav"><div class="nv" id="nv"></div></div>
+</header>
+<main id="top">
+  <div class="hero rv">
+    <div>
+      <div class="pills"><span class="pill">⚑ Authentic Mukerian Taste</span><span class="pill g">★ 4.8 (1,200+ Foodies)</span><span class="pill w">▣ In-House Digital Tariff</span></div>
+      <h1><span class="o">City</span> <span class="w">food</span> <span class="m">| Mukerian</span></h1>
+      <p>Fresh Flavors, Pure Delight • Handcrafted Burgers, Stuffed Garlic Breads, Sizzling Momos &amp; Aromatic Rice Feasts.</p>
+      <div class="mini"><span><i>✔</i>100% Fresh Ingredients</span><span><i>◔</i>12-15 Min Avg Prep</span><span><i>▣</i>Order Directly With Server</span></div>
+    </div>
+    <div class="spot" id="spot">
+      <div class="t mono">Chef's Signature Spotlight</div>
+      <h3><span class="pr mono">₹150</span>Special Chinese Combo</h3>
+      <small>Noodles + Spring Roll + Chilli Potato + 4pcs Manchurian</small>
+      <div class="f"><b>Best Value Platter • Grand Feast</b><b>♨ House Special</b></div>
+    </div>
+  </div>
+  <div class="ch" id="ch"></div>
+  <div id="menu"></div>
+  <div id="empty"><h3>No dishes found</h3><p>Try another word, or clear the search to see the full menu.</p></div>
+</main>
+<footer id="foot">
+  <div class="fg">
+    <div><h4 class="sg"><span class="o">City</span> <span class="w">food</span></h4><p>Savor the taste of freshly handcrafted fast-casual delights, sizzling momos, stuffed garlic breads, and chilled coffees right in the heart of Mukerian.</p><div class="ok">✔ FSSAI Certified • 5-Star Hygiene Rated</div></div>
+    <div><h4 class="sg">Operating Hours</h4><p>🕙 10:00 AM - 10:30 PM (Mon - Sun)</p><p class="al">Fresh Kitchen Closes at 10:15 PM</p><p><b style="color:#fff">Allergen &amp; Diet Notice</b><br>Pure vegetarian preparation station. Please inform staff regarding dairy or spice preferences.</p></div>
+    <div><h4 class="sg">Find Us</h4><a class="mp" href="https://www.google.com/maps/search/?api=1&query=31.9516602,75.6173044" target="_blank" rel="noopener" aria-label="Open City Food location in Google Maps"><svg viewBox="0 0 320 170" role="img" aria-hidden="true"><rect width="320" height="170" fill="#1e1e1e"/><g fill="none" stroke="#2e2e2e" stroke-width="10" stroke-linecap="round"><path d="M-10 120 C80 100 140 140 330 90"/><path d="M60 -10 C80 60 120 110 110 180"/><path d="M230 -10 C210 50 240 100 260 180"/><path d="M-10 40 L330 55"/></g><g fill="none" stroke="#262626" stroke-width="1"><path d="M0 28H320M0 68H320M0 108H320M0 148H320M40 0V170M100 0V170M160 0V170M220 0V170M280 0V170"/></g><rect x="186" y="112" width="58" height="34" rx="4" fill="#12201a" opacity=".8"/><circle class="pu" cx="160" cy="88" r="14" fill="#f58220"/><circle class="pu p2" cx="160" cy="88" r="14" fill="#f58220"/><path d="M160 52c-12 0-21 9-21 21 0 16 21 36 21 36s21-20 21-36c0-12-9-21-21-21z" fill="#f58220" stroke="#fff" stroke-width="1.5"/><circle cx="160" cy="73" r="7" fill="#fff"/><text x="160" y="132" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Space Grotesk,Inter,sans-serif">City Food</text><text x="160" y="148" text-anchor="middle" fill="#a3a3a3" font-size="9" font-family="Inter,sans-serif">Tikhowal, Mukerian</text></svg><span class="mpi"><b>📍 Dushra Ground, Gandhi Colony, Tikhowal, Mukerian, Punjab 144211</b><small class="mono">31.9517° N, 75.6173° E</small><em>Open in Google Maps ↗</em></span></a></div>
+  </div>
+  <div class="cp"><div>© 2024 City Food Mukerian. All rights reserved. Digital QR Menu.</div><span><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">QR Feedback</a></span></div>
+</footer>
+<div id="sc"></div>
+<aside id="dr" role="dialog" aria-modal="true" aria-label="Your tally" tabindex="-1"><div class="dh"><h3 class="sg">Your Tally</h3><button id="tx" aria-label="Close tally">✕</button></div><div id="te"><p>Your tally is empty</p><small>Tap any dish to add it. For sized items, tap S or M.</small></div><ul id="tl"></ul><div id="tf"><div class="tr"><span>Total</span><b id="tt" class="mono">₹0</b></div><p>Show this list to your server to place your order.</p><button id="tclr" class="btn">Clear tally</button></div></aside>
+<button id="up" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
+<script>
+const S=[
+["burgers","🍔","Burgers & Sandwiches","Toasted sesame burgers and signature triple-layered grilled sandwiches","5 Items",3,[
+["BURGER COMBO","Mini City Food Burger + Fries",109,"Toasted bun with spiced vegetable cutlet, fresh greens, paired with seasoned salted fries.","Includes Crispy Fries","Quick Bite"],
+["HOUSE SPECIAL","Special City Food Burger + Smilies",159,"Our loaded signature burger layered with melting cheese slice, served alongside golden potato smilies.","Served with Smilies","Full Set","y"],
+["SANDWICH","Veg Sandwich",100,"Fresh coleslaw, crisp cucumbers & mint spread on grilled bread slices.","Grilled / Toasted","Classic"],
+["TANDOORI","Paneer Sandwich",120,"Grilled cottage cheese cubes with tandoori spices, capsicum & house sauces.","Fresh Paneer Chunks","Protein Rich"],
+["CHEF SPECIAL","Paneer Makhni Sandwich",150,"Triple-layered buttery makhani stuffed bread with marinated paneer & melted cheese.","Triple-Layered","Rich Butter","r"]]],
+["coffee","☕","Coffee","Aromatic brewed hot coffees and chilled iced espresso delights","4 Roasts",4,[
+["HOT BREW","Simple Coffee",40,"Classic warm brewed comforting milk coffee with rich aroma.","Hot Serving","Comfort Classic","m"],
+["FROTHY","Cappuccino",70,"Rich steamed milk froth with robust espresso roast and cocoa dusting.","Steamed Froth","Espresso Base","y"],
+["MOCHA STYLE","Chocolate Coffee",60,"Silky cocoa infused hot coffee blend with balanced sweetness.","Cocoa Infused","Sweet & Rich","p"],
+["CHILLED FAVORITE","Cold Coffee",90,"Frothy blended espresso with vanilla ice cream and chocolate drizzle.","Ice Cream Blend","Served Chilled","y"]]],
+["momos","🥟","Momos","Handcrafted dumplings with savory vegetable filling, served with fiery red chutney & mayo","5 Styles • 6 Pcs Each",5,[
+["Steamed","Veg Momos",60,"Delicate dumplings steamed tender with hot garlic chutney (6 Pcs).","6 Pieces","Steamed","m"],
+["Crispy","Fry Momos",60,"Deep-fried dumplings with satisfying crackle & chaat masala (6 Pcs).","6 Pieces","Golden Fried","y"],
+["Signature","Gravy Momos",90,"Tossed in fiery Indo-Chinese hot garlic gravy & scallions (6 Pcs).","6 Pieces","Spicy Gravy","p"],
+["Crunch","Kurkure Momos",90,"Coated in crunchy spiced crust and flash-fried to perfection (6 Pcs).","6 Pieces","Ultra Crisp","m"],
+["Velvety","Malai Momos",120,"Charred momos glazed in rich fresh cream, melted butter & herbs (6 Pcs).","6 Pieces","Rich Malai","y"]]],
+["rice","🍚","Rice & Noodles","Wok-tossed basmati rice, signature noodle platters, and hearty Manchurian combinations","6 Specialties",3,[
+["","Veg Rice",[70,120],"Wok-tossed basmati rice with diced seasonal green veggies & mild spices.","PORTIONS"],
+["","Sweet Corn Rice",[60,100],"Juicy American sweet corn kernels tossed with aromatic pepper fried rice.","PORTIONS"],
+["","Paneer Rice",[100,180],"Fresh paneer cubes fried golden and tossed with soya-infused fragrant rice.","PORTIONS"],
+["BEST SELLER","Veg Noodles + Gravy Manchurian",80,"Stir-fried hakka noodles paired with 4 juicy Manchurian balls in hot garlic gravy.","4 Pcs Manchurian • Regular","Combo Meal"],
+["POPULAR","Fried Rice + Gravy Manchurian",90,"Aromatic wok-tossed vegetable fried rice accompanied by 4 succulent Manchurian balls in rich savoury gravy.","4 Pcs Manchurian • Regular","Combo Meal","y"],
+["Grand Feast","Noodles + Spring Roll + Chilli Potato + Manchurian",150,"Signature 4-in-1 city feast platter: crispy spring rolls, sesame chilli potatoes, fresh noodles, and gravy Manchurian.","Serves 1-2 • Complete Platter","Chef Special","r"]]],
+["snacks","🍟","Snacks","Golden crispy deep-fried street favorites, potato poppers and seasoned fries","6 Items",3,[
+["","Spring Roll",[60,90],"Crisp flaky rolls packed with julienned wok-tossed cabbage, carrots & spiced noodles.","PORTIONS"],
+["","Allo Pops",[60,90],"Bite-sized potato poppers seasoned with herbs and fried to golden crunch.","PORTIONS"],
+["","Chilli Potato",[60,120],"Crisp potato wedges tossed in honey-chilli glaze with bell peppers & toasted sesame seeds.","PORTIONS"],
+["","French Fries",[60,100],"Classic salted golden potato sticks, crisp outside and fluffy inside.","PORTIONS"],
+["","Smilies",[60,100],"Fun mashed potato faces, crisp outer layer with soft, flavorful potato interior.","PORTIONS"],
+["","Peri Peri Fries",[70,120],"Seasoned with tangy peri-peri spice dust for an unforgettable spicy kick.","PORTIONS"]]],
+["starters","🍴","Starters","Sizzling cottage cheese appetizers and fresh oven-baked stuffed garlic breads","4 Items",4,[
+["","Cheese Chilli",[100,180],"Tender cubes of cottage cheese sautéed with green peppers, onions & soy-garlic glaze.","PORTIONS"],
+["","Cheese Garlic Bread",80,"French baguette slices infused with garlic butter & topped with golden cheese (3 Slices).","3 Slices","Oven Baked","m"],
+["","Stuff Garlic Bread",110,"Folded crust stuffed with spicy jalapeños, sweet corn, melted mozzarella & garlic cheese.","Loaded Crust","House Favorite","r"],
+["","Stick Garlic Bread",100,"Crisp-crusted garlic bread sticks served with spicy arrabbiata dipping marinara (4 Sticks).","4 Sticks with Dip","Crunchy Snack"]]],
+["wraps","🌯","Wraps","Rolled toasted whole wheat tortillas packed with garden veggies and creamy spreads","3 Wraps",3,[
+["WHOLE WHEAT","Veg Wrap",60,"Rolled whole wheat tortilla packed with crunchy shredded veggies & tangy mint mayo.","Toasted Tortilla","Light Meal","y"],
+["MELTED CHEESE","Cheese Wrap",90,"Warm grilled wrap filled with melted mozzarella, sautéed veggies & signature dressing.","Mozzarella Filled","Cheesy Delight"],
+["TANDOORI PANEER","Paneer Wrap",100,"Tandoori spiced cottage cheese chunks wrapped with crisp onions, capsicum & creamy sauce.","Spiced Cottage Cheese","Chef Pick","r"]]]
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const menu=$('#menu'),nv=$('#nv'),ch=$('#ch');
+const tagCls=t=>/SPECIAL|CHILLED|Crispy|Velvety|POPULAR/i.test(t)?'y':/Steamed|HOT/i.test(t)?'m':'';
+menu.innerHTML=S.map(([id,ic,t,sb,bd,c,items])=>`<section class="cat" id="${id}" data-name="${t}"><div class="sh rv"><span class="ic">${ic}</span><h2>${t}</h2><span class="bd mono">${bd}</span></div><p class="sub rv">${sb}</p><div class="grid" style="--c:${c}">${items.map(([tg,n,p,d,f1,f2,v],i)=>{
+ const sz=Array.isArray(p),hl=v==='r';
+ const price=sz?'':`<span class="pr2 mono">₹${p}</span>`;
+ const foot=sz?`<span>${f1}</span><span class="sz mono"><b role="button" tabindex="0" data-z="S" data-pr="${p[0]}">S: ₹${p[0]}</b><b role="button" tabindex="0" data-z="M" data-pr="${p[1]}">M: ₹${p[1]}</b></span>`:`<span>${f1}</span><b class="${hl?'rd':''}">${f2}</b>`;
+ return `<article class="it rv${hl?' hl':''}" style="--d:${i*.07}s" tabindex="0" data-n="${n}" data-p="${sz?'':p}" data-s="${(n+' '+d+' '+t+' '+tg).toLowerCase()}"><div class="top"><span class="tag mono ${tagCls(tg)}">${tg||''}</span>${price}</div><h3 class="nm">${n}</h3><p class="ds">${d}</p><div class="ft mono">${foot}</div></article>`}).join('')}</div></section>`).join('');
+nv.insertAdjacentHTML('beforeend',S.map(s=>`<a href="#${s[0]}" data-id="${s[0]}">${s[1]} ${s[2]}</a>`).join(''));
+ch.innerHTML='<button class="on" data-f="all">All Items</button>'+S.map(s=>`<button data-f="${s[0]}">${s[1]} ${s[2]}</button>`).join('')+'<span class="vg">Pure Veg / Green Friendly</span>';
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+// scrollspy
+let cur='';
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=e.target.id;$$('.nv a').forEach(a=>{const on=a.dataset.id===cur;a.classList.toggle('on',on);if(on&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:a.offsetLeft-60,behavior:'smooth'})})}}),{rootMargin:'-30% 0px -60% 0px'});
+$$('section.cat').forEach(s=>spy.observe(s));
+// scroll effects
+const bar=$('#bar'),hd=$('#hd'),up=$('#up');let tk=0;
+addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?y/h:0})`;hd.classList.toggle('s',y>8);up.classList.toggle('on',y>600)})},{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// filter + search
+let fil='all',qs='';
+function apply(){let any=false;$$('section.cat').forEach(sec=>{const inCat=fil==='all'||sec.id===fil;let n=0;sec.querySelectorAll('.it').forEach(it=>{const ok=inCat&&(!qs||it.dataset.s.includes(qs));it.classList.toggle('hide',!ok);if(ok){n++;it.classList.add('in')}});sec.classList.toggle('hide',!n);sec.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));if(n)any=true});$('#empty').style.display=any?'none':'block'}
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fil=b.dataset.f;$$('#ch button').forEach(x=>x.classList.toggle('on',x===b));apply();const t=fil==='all'?$('#top'):$('#'+fil);scrollTo({top:t.getBoundingClientRect().top+scrollY-(fil==='all'?0:130),behavior:'smooth'})});
+let st;$('#q').addEventListener('input',e=>{clearTimeout(st);st=setTimeout(()=>{qs=e.target.value.trim().toLowerCase();apply()},120)});
+// toasts + go
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const t=g.dataset.go==='top'?0:$('#foot').offsetTop;scrollTo({top:t,behavior:'smooth'})}const m=e.target.closest('[data-toast]');if(m){if(m.tagName==='A')e.preventDefault();toast(m.dataset.toast)}});
+// tally
+const T=new Map(),money=n=>'₹'+n,dr=$('#dr'),sc=$('#sc');
+function render(){let n=0,t=0,h='';T.forEach((o,k)=>{n+=o.q;t+=o.q*o.p;h+=`<li><div><b>${k}</b><small class="mono">${money(o.p)} each</small></div><div class="qt"><button data-q="-1" data-k="${k}" aria-label="Remove one">−</button><span class="mono">${o.q}</span><button data-q="1" data-k="${k}" aria-label="Add one">+</button></div><span class="lp mono">${money(o.p*o.q)}</span></li>`});$('#tl').innerHTML=h;$('#tt').textContent=money(t);const c=$('#tc');c.textContent=n;c.classList.toggle('on',n>0);$('#te').style.display=n?'none':'block';$('#tf').style.display=n?'block':'none'}
+function add(k,p){const o=T.get(k)||{p,q:0};o.q++;T.set(k,o);render();const c=$('#tc');c.classList.remove('bp');void c.offsetWidth;c.classList.add('bp');toast('Added '+k+' to your tally')}
+const openT=v=>{dr.classList.toggle('on',v);sc.classList.toggle('on',v);document.body.style.overflow=v?'hidden':'';if(v)dr.focus()};
+sc.onclick=$('#tx').onclick=()=>openT(false);
+$('#tclr').onclick=()=>{T.clear();render()};
+dr.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const o=T.get(b.dataset.k);o.q+=+b.dataset.q;if(o.q<1)T.delete(b.dataset.k);render()});
+addEventListener('keydown',e=>{if(e.key==='Escape')openT(false);if((e.key==='Enter'||e.key===' ')&&e.target.matches('.it,[role=button]')){e.preventDefault();e.target.click()}});
+// card glow + hero tilt (fine pointers only)
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ menu.addEventListener('pointermove',e=>{const it=e.target.closest('.it');if(!it)return;const r=it.getBoundingClientRect();it.style.setProperty('--mx',e.clientX-r.left+'px');it.style.setProperty('--my',e.clientY-r.top+'px')});
+ const sp=$('#spot');sp.addEventListener('pointermove',e=>{const r=sp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sp.style.transform=`perspective(700px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});sp.addEventListener('pointerleave',()=>sp.style.transform='')}
+</script>
+</body>
+</html>
